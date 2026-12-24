@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register as an Advertiser — Zebra Marketing Agency</title>
+  <meta name="description" content="Partner with vetted creators on Zebra to launch high-ROI influencer marketing campaigns." />
+  <link rel="manifest" href="manifest.json" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-neutral-950 text-white min-h-screen flex flex-col">
+  <header class="border-b border-neutral-800 px-5 py-4 flex items-center justify-between max-w-4xl w-full mx-auto">
+    <a href="index.html" class="text-2xl font-black">ZEBRA<span class="text-[#D4FF00]">.</span></a>
+    <a href="index.html" class="text-sm text-neutral-400 hover:text-white">← Back Home</a>
+  </header>
+
+  <main class="flex-1 max-w-xl w-full mx-auto px-5 py-12">
+    <h1 class="text-3xl font-black mb-2">Register as an Advertiser</h1>
+    <p class="text-neutral-400 mb-8">Launch creator campaigns tailored to your brand goals.</p>
+
+    <div id="auth-box" class="p-6 rounded-2xl bg-neutral-900 border border-neutral-800 text-center">
+      <p class="text-neutral-300 mb-4">Sign in with Google to register your brand.</p>
+      <button id="google-login-btn" class="w-full py-3 rounded-xl bg-white text-black font-bold hover:bg-neutral-200 transition">
+        Continue with Google
+      </button>
+    </div>
+
+    <form id="advertiser-form" class="hidden space-y-4 p-6 rounded-2xl bg-neutral-900 border border-neutral-800">
+      <div>
+        <label class="block text-sm text-neutral-400 mb-1">Brand / Company Name</label>
+        <input id="brand_name" required class="w-full p-3 rounded-lg bg-neutral-950 border border-neutral-700 focus:border-[#D4FF00] outline-none" />
+      </div>
+      <div>
+        <label class="block text-sm text-neutral-400 mb-1">Contact Email</label>
+        <input id="contact_email" type="email" required class="w-full p-3 rounded-lg bg-neutral-950 border border-neutral-700 focus:border-[#D4FF00] outline-none" />
+      </div>
+      <div>
+        <label class="block text-sm text-neutral-400 mb-1">Website / Social URL</label>
+        <input id="website_url" type="url" placeholder="https://yourbrand.com" class="w-full p-3 rounded-lg bg-neutral-950 border border-neutral-700 focus:border-[#D4FF00] outline-none" />
+      </div>
+      <div>
+        <label class="block text-sm text-neutral-400 mb-1">Estimated Budget (INR)</label>
+        <input id="budget_inr" type="number" required placeholder="25000" class="w-full p-3 rounded-lg bg-neutral-950 border border-neutral-700 focus:border-[#D4FF00] outline-none" />
+      </div>
+      <div>
+        <label class="block text-sm text-neutral-400 mb-1">Campaign Goal</label>
+        <textarea id="campaign_goal" rows="3" required placeholder="App installs, product launch, brand awareness..." class="w-full p-3 rounded-lg bg-neutral-950 border border-neutral-700 focus:border-[#D4FF00] outline-none"></textarea>
+      </div>
+      <button type="submit" class="w-full py-3.5 rounded-xl bg-[#D4FF00] text-black font-bold hover:bg-lime-300 transition">
+        Submit Brand Registration
+      </button>
+      <p id="form-msg" class="text-sm text-center"></p>
+    </form>
+  </main>
+
+  <script type="module">
+    import { getCurrentUser, signInWithGoogle, registerAdvertiser } from './js/supabase.js';
+
+    const authBox = document.getElementById('auth-box');
+    const form = document.getElementById('advertiser-form');
+    const msg = document.getElementById('form-msg');
+
+    document.getElementById('google-login-btn').onclick = () => signInWithGoogle('advertiser.html');
+
+    const user = await getCurrentUser();
+    if (user) {
+      authBox.classList.add('hidden');
+      form.classList.remove('hidden');
+      document.getElementById('contact_email').value = user.email;
+    }
+
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      msg.textContent = 'Submitting...';
+      const { error } = await registerAdvertiser({
+        brand_name: document.getElementById('brand_name').value.trim(),
+        contact_email: document.getElementById('contact_email').value.trim(),
+        website_url: document.getElementById('website_url').value.trim(),
+        budget_inr: Number(document.getElementById('budget_inr').value),
+        campaign_goal: document.getElementById('campaign_goal').value.trim()
+      });
+      if (error) {
+        msg.className = 'text-sm text-center text-red-400';
+        msg.textContent = error.message;
+      } else {
+        window.location.href = 'dashboard.html';
+      }
+    };
+  </script>
+</body>
+</html>
