@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /dashboard.html
-Sitemap: https://YOUR-DOMAIN.vercel.app/sitemap.xml
+
+Sitemap: https://zebra-sage.vercel.app/sitemap.xml
