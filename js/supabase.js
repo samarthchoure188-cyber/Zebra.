@@ -1,34 +1,35 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
 const SUPABASE_URL = 'https://jmmvxrrsfieefmcdmsae.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY = 'Sb_publishable_02oBDcdrY31pAUz1AU_xTQ_9efmWWTL';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_02oBDcdrY31pAUz1AU_xTQ_9efmWWTL';
 
-export const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+export const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+  auth: {
+    persistSession: true,
+    autoRefreshToken: true,
+    detectSessionInUrl: true
+  }
+});
 
-// Google Sign-In
 export async function signInWithGoogle(redirectPage = 'dashboard.html') {
+  const targetUrl = new URL(redirectPage, `${window.location.origin}/`).toString();
   const { error } = await supabase.auth.signInWithOAuth({
     provider: 'google',
-    options: {
-      redirectTo: `${window.location.origin}/${redirectPage}`
-    }
+    options: { redirectTo: targetUrl }
   });
   if (error) alert('Login error: ' + error.message);
 }
 
-// Sign Out
 export async function signOut() {
   await supabase.auth.signOut();
   window.location.href = 'index.html';
 }
 
-// Get Current User
 export async function getCurrentUser() {
-  const { data: { user } } = await supabase.auth.getUser();
-  return user;
+  const { data: { session } } = await supabase.auth.getSession();
+  return session?.user ?? null;
 }
 
-// Register Creator
 export async function registerCreator(profile) {
   const user = await getCurrentUser();
   if (!user) return { error: { message: 'Please sign in with Google first.' } };
@@ -38,7 +39,6 @@ export async function registerCreator(profile) {
     .insert([{ ...profile, user_id: user.id, email: user.email }]);
 }
 
-// Register Advertiser
 export async function registerAdvertiser(brand) {
   const user = await getCurrentUser();
   if (!user) return { error: { message: 'Please sign in with Google first.' } };
