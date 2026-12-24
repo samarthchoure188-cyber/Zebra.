@@ -1,254 +1,64 @@
-<!DOCTYPE html>
-<html lang="en" class="dark">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Join as a Creator — Zebra</title>
-  <link rel="manifest" href="/manifest.json" />
-  <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-black text-white min-h-screen">
-  <header class="border-b border-neutral-800 px-6 py-4 flex items-center justify-between">
-    <a href="index.html" class="font-black tracking-wider text-lg">ZEBRA.</a>
-    <a href="dashboard.html" class="text-sm text-neutral-300 hover:text-white">Dashboard</a>
-  </header>
+<div id="auth-box" class="p-6 rounded-2xl bg-neutral-900 border border-neutral-800 space-y-4">
+  <!-- Main 3-button screen -->
+  <div id="auth-menu" class="space-y-3">
+    <h2 class="text-xl font-black text-center">Log in / Sign Up</h2>
+    <button id="google-login-btn" type="button" class="w-full py-3.5 rounded-xl bg-white text-black font-bold hover:bg-neutral-200 transition">
+      Continue with Google
+    </button>
+    <button id="open-signup-btn" type="button" class="w-full py-3.5 rounded-xl bg-[#D4FF00] text-black font-bold hover:bg-lime-300 transition">
+      Continue with Email
+    </button>
+    <button id="open-login-btn" type="button" class="w-full py-3.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 font-bold transition">
+      Log in with Email
+    </button>
+  </div>
 
-  <main class="max-w-lg mx-auto px-6 py-12 space-y-6">
-    <div>
-      <h1 class="text-3xl font-black">Register as a Creator</h1>
-      <p class="text-neutral-400 text-sm mt-1">Sign in or create an account to submit your creator profile.</p>
+  <!-- Sign-Up view (after clicking Continue with Email) -->
+  <div id="auth-signup-view" class="hidden space-y-3">
+    <div class="flex items-center justify-between">
+      <h2 class="text-lg font-bold">Sign Up with Email</h2>
+      <button type="button" data-back-menu class="text-xs text-neutral-400 hover:text-white">← Back</button>
     </div>
 
-    <div id="auth-box" class="p-6 rounded-2xl bg-neutral-900 border border-neutral-800 space-y-5">
-      <button id="google-login-btn" type="button" class="w-full py-3.5 rounded-xl bg-white text-black font-bold hover:bg-neutral-200 transition">
-        Continue with Google
+    <input id="su-email" type="email" placeholder="Email" class="w-full p-3 rounded-lg bg-neutral-950 border border-neutral-700 outline-none" />
+    <input id="su-password" type="password" placeholder="Password (min 6 chars)" class="w-full p-3 rounded-lg bg-neutral-950 border border-neutral-700 outline-none" />
+    <input id="su-confirm" type="password" placeholder="Confirm password" class="w-full p-3 rounded-lg bg-neutral-950 border border-neutral-700 outline-none" />
+
+    <div class="flex gap-2">
+      <input id="su-code" type="text" inputmode="numeric" placeholder="Verification code" class="flex-1 p-3 rounded-lg bg-neutral-950 border border-neutral-700 outline-none" />
+      <button id="su-send-code-btn" type="button" class="px-4 py-3 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-sm font-semibold whitespace-nowrap">
+        Send Code
       </button>
-
-      <div class="flex items-center gap-3 text-xs text-neutral-500 uppercase">
-        <span class="h-px flex-1 bg-neutral-800"></span>
-        <span>or</span>
-        <span class="h-px flex-1 bg-neutral-800"></span>
-      </div>
-
-      <div class="space-y-3">
-        <div class="flex items-center justify-between">
-          <p class="text-xs font-semibold uppercase tracking-wider text-[#D4FF00]">Continue with Email (Sign Up)</p>
-          <div class="flex gap-1 text-xs">
-            <button id="signup-tab-pw" type="button" class="px-2.5 py-1 rounded bg-[#D4FF00] text-black font-bold">Password</button>
-            <button id="signup-tab-otp" type="button" class="px-2.5 py-1 rounded bg-neutral-800 text-neutral-300 font-semibold">Email Code</button>
-          </div>
-        </div>
-
-        <input id="signup-email" type="email" placeholder="you@example.com" class="w-full p-3 rounded-lg bg-neutral-950 border border-neutral-700 focus:border-[#D4FF00] outline-none" />
-
-        <div id="signup-pw-panel" class="space-y-2.5">
-          <input id="signup-password" type="password" placeholder="Create password (min 6 chars)" class="w-full p-3 rounded-lg bg-neutral-950 border border-neutral-700 focus:border-[#D4FF00] outline-none" />
-          <button id="signup-pw-btn" type="button" class="w-full py-3 rounded-xl bg-[#D4FF00] text-black font-bold hover:bg-lime-300 transition">
-            Continue with Email
-          </button>
-        </div>
-
-        <div id="signup-otp-panel" class="hidden space-y-2.5">
-          <button id="signup-send-otp-btn" type="button" class="w-full py-3 rounded-xl bg-[#D4FF00] text-black font-bold hover:bg-lime-300 transition">
-            Send Sign-Up Code
-          </button>
-          <div id="signup-otp-verify-row" class="hidden space-y-2">
-            <input id="signup-otp-code" type="text" inputmode="numeric" placeholder="Enter code from email" class="w-full p-3 rounded-lg bg-neutral-950 border border-neutral-700 focus:border-[#D4FF00] outline-none" />
-            <button id="signup-verify-otp-btn" type="button" class="w-full py-3 rounded-xl bg-neutral-800 hover:bg-neutral-700 border border-[#D4FF00] text-[#D4FF00] font-bold transition">
-              Verify Code & Continue
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-3 text-xs text-neutral-500 uppercase">
-        <span class="h-px flex-1 bg-neutral-800"></span>
-        <span>already registered?</span>
-        <span class="h-px flex-1 bg-neutral-800"></span>
-      </div>
-
-      <div class="space-y-3">
-        <div class="flex items-center justify-between">
-          <p class="text-xs font-semibold uppercase tracking-wider text-neutral-300">Log In with Email</p>
-          <div class="flex gap-1 text-xs">
-            <button id="login-tab-pw" type="button" class="px-2.5 py-1 rounded bg-neutral-700 text-white font-bold">Password</button>
-            <button id="login-tab-otp" type="button" class="px-2.5 py-1 rounded bg-neutral-800 text-neutral-400 font-semibold">Email Code</button>
-          </div>
-        </div>
-
-        <input id="login-email" type="email" placeholder="Registered email" class="w-full p-3 rounded-lg bg-neutral-950 border border-neutral-700 focus:border-[#D4FF00] outline-none" />
-
-        <div id="login-pw-panel" class="space-y-2.5">
-          <input id="login-password" type="password" placeholder="Your password" class="w-full p-3 rounded-lg bg-neutral-950 border border-neutral-700 focus:border-[#D4FF00] outline-none" />
-          <button id="login-pw-btn" type="button" class="w-full py-3 rounded-xl bg-neutral-800 hover:bg-neutral-700 font-bold transition">
-            Log In with Email
-          </button>
-        </div>
-
-        <div id="login-otp-panel" class="hidden space-y-2.5">
-          <button id="login-send-otp-btn" type="button" class="w-full py-3 rounded-xl bg-neutral-800 hover:bg-neutral-700 font-bold transition">
-            Send Login Code
-          </button>
-          <div id="login-otp-verify-row" class="hidden space-y-2">
-            <input id="login-otp-code" type="text" inputmode="numeric" placeholder="Enter login code" class="w-full p-3 rounded-lg bg-neutral-950 border border-neutral-700 focus:border-[#D4FF00] outline-none" />
-            <button id="login-verify-otp-btn" type="button" class="w-full py-3 rounded-xl bg-neutral-800 hover:bg-neutral-700 border border-neutral-600 font-bold transition">
-              Verify Login Code
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <p id="auth-msg" class="text-sm text-center text-neutral-400"></p>
     </div>
 
-    <form id="creator-form" class="hidden p-6 rounded-2xl bg-neutral-900 border border-neutral-800 space-y-4">
-      <input id="creator_name" type="text" required placeholder="Creator / Channel Name" class="w-full p-3 rounded-lg bg-neutral-950 border border-neutral-700 outline-none" />
-      <input id="contact_email" type="email" required placeholder="Contact Email" class="w-full p-3 rounded-lg bg-neutral-950 border border-neutral-700 outline-none" />
-      <input id="niche" type="text" required placeholder="Niche (e.g., Gaming, Tech, Lifestyle)" class="w-full p-3 rounded-lg bg-neutral-950 border border-neutral-700 outline-none" />
-      <button type="submit" class="w-full py-3 rounded-xl bg-[#D4FF00] text-black font-bold hover:bg-lime-300 transition">
-        Save Creator Profile
+    <button id="su-verify-btn" type="button" class="w-full py-3 rounded-xl bg-neutral-800 hover:bg-neutral-700 border border-[#D4FF00] text-[#D4FF00] font-bold transition">
+      Verify
+    </button>
+    <button id="su-continue-btn" type="button" class="w-full py-3 rounded-xl bg-[#D4FF00] text-black font-bold hover:bg-lime-300 transition">
+      Continue →
+    </button>
+  </div>
+
+  <!-- Log-In view (after clicking Log in with Email) -->
+  <div id="auth-login-view" class="hidden space-y-3">
+    <div class="flex items-center justify-between">
+      <h2 class="text-lg font-bold">Log in with Email</h2>
+      <button type="button" data-back-menu class="text-xs text-neutral-400 hover:text-white">← Back</button>
+    </div>
+
+    <input id="li-email" type="email" placeholder="Email" class="w-full p-3 rounded-lg bg-neutral-950 border border-neutral-700 outline-none" />
+    <input id="li-password" type="password" placeholder="Password" class="w-full p-3 rounded-lg bg-neutral-950 border border-neutral-700 outline-none" />
+
+    <div class="flex justify-end">
+      <button id="forgot-pw-btn" type="button" class="text-xs text-[#D4FF00] hover:underline">
+        Forgot password?
       </button>
-      <p id="form-msg" class="text-sm text-center text-neutral-400"></p>
-    </form>
-  </main>
+    </div>
 
-  <script type="module">
-    import {
-      supabase,
-      getCurrentUser,
-      signInWithGoogle,
-      sendEmailOtp,
-      verifyEmailOtp,
-      signInWithEmailPassword,
-      signUpWithEmailPassword,
-      registerCreator
-    } from './js/supabase.js';
+    <button id="li-continue-btn" type="button" class="w-full py-3 rounded-xl bg-[#D4FF00] text-black font-bold hover:bg-lime-300 transition">
+      Continue →
+    </button>
+  </div>
 
-    const REDIRECT_PAGE = 'creator.html';
-    const authBox = document.getElementById('auth-box');
-    const form = document.getElementById('creator-form');
-    const msg = document.getElementById('auth-msg');
-    const formMsg = document.getElementById('form-msg');
-
-    function setMsg(text, isError = false) {
-      msg.className = isError ? 'text-sm text-center text-red-400' : 'text-sm text-center text-[#D4FF00]';
-      msg.textContent = text;
-    }
-
-    function revealForm(user) {
-      if (!user) return;
-      authBox.classList.add('hidden');
-      form.classList.remove('hidden');
-      const emailField = document.getElementById('contact_email');
-      if (emailField && !emailField.value) emailField.value = user.email || '';
-    }
-
-    const signupTabPw = document.getElementById('signup-tab-pw');
-    const signupTabOtp = document.getElementById('signup-tab-otp');
-    const signupPwPanel = document.getElementById('signup-pw-panel');
-    const signupOtpPanel = document.getElementById('signup-otp-panel');
-    signupTabPw.onclick = () => {
-      signupPwPanel.classList.remove('hidden');
-      signupOtpPanel.classList.add('hidden');
-      signupTabPw.className = 'px-2.5 py-1 rounded bg-[#D4FF00] text-black font-bold';
-      signupTabOtp.className = 'px-2.5 py-1 rounded bg-neutral-800 text-neutral-300 font-semibold';
-    };
-    signupTabOtp.onclick = () => {
-      signupOtpPanel.classList.remove('hidden');
-      signupPwPanel.classList.add('hidden');
-      signupTabOtp.className = 'px-2.5 py-1 rounded bg-[#D4FF00] text-black font-bold';
-      signupTabPw.className = 'px-2.5 py-1 rounded bg-neutral-800 text-neutral-300 font-semibold';
-    };
-
-    const loginTabPw = document.getElementById('login-tab-pw');
-    const loginTabOtp = document.getElementById('login-tab-otp');
-    const loginPwPanel = document.getElementById('login-pw-panel');
-    const loginOtpPanel = document.getElementById('login-otp-panel');
-    loginTabPw.onclick = () => {
-      loginPwPanel.classList.remove('hidden');
-      loginOtpPanel.classList.add('hidden');
-      loginTabPw.className = 'px-2.5 py-1 rounded bg-neutral-700 text-white font-bold';
-      loginTabOtp.className = 'px-2.5 py-1 rounded bg-neutral-800 text-neutral-400 font-semibold';
-    };
-    loginTabOtp.onclick = () => {
-      loginOtpPanel.classList.remove('hidden');
-      loginPwPanel.classList.add('hidden');
-      loginTabOtp.className = 'px-2.5 py-1 rounded bg-neutral-700 text-white font-bold';
-      loginTabPw.className = 'px-2.5 py-1 rounded bg-neutral-800 text-neutral-400 font-semibold';
-    };
-
-    document.getElementById('google-login-btn').onclick = () => signInWithGoogle(REDIRECT_PAGE);
-
-    document.getElementById('signup-pw-btn').onclick = async () => {
-      const email = document.getElementById('signup-email').value.trim();
-      const password = document.getElementById('signup-password').value;
-      if (!email || password.length < 6) return setMsg('Enter a valid email and password (6+ chars).', true);
-      setMsg('Creating account...');
-      const { data, error } = await signUpWithEmailPassword(email, password, REDIRECT_PAGE);
-      if (error) return setMsg(error.message, true);
-      if (data?.session) revealForm(data.user);
-      else setMsg('Account created. Confirm your email, then log in below.');
-    };
-
-    document.getElementById('signup-send-otp-btn').onclick = async () => {
-      const email = document.getElementById('signup-email').value.trim();
-      if (!email) return setMsg('Enter your email first.', true);
-      setMsg('Sending sign-up code...');
-      const { error } = await sendEmailOtp(email, REDIRECT_PAGE, true);
-      if (error) return setMsg(error.message, true);
-      document.getElementById('signup-otp-verify-row').classList.remove('hidden');
-      setMsg('Code sent. Check your inbox or spam folder.');
-    };
-
-    document.getElementById('signup-verify-otp-btn').onclick = async () => {
-      const email = document.getElementById('signup-email').value.trim();
-      const token = document.getElementById('signup-otp-code').value.trim();
-      const { data, error } = await verifyEmailOtp(email, token);
-      if (error) return setMsg(error.message, true);
-      revealForm(data.user);
-    };
-
-    document.getElementById('login-pw-btn').onclick = async () => {
-      const email = document.getElementById('login-email').value.trim();
-      const password = document.getElementById('login-password').value;
-      if (!email || !password) return setMsg('Enter your registered email and password.', true);
-      setMsg('Logging in...');
-      const { data, error } = await signInWithEmailPassword(email, password);
-      if (error) return setMsg(error.message, true);
-      revealForm(data.user);
-    };
-
-    document.getElementById('login-send-otp-btn').onclick = async () => {
-      const email = document.getElementById('login-email').value.trim();
-      if (!email) return setMsg('Enter your registered email first.', true);
-      setMsg('Sending login code...');
-      const { error } = await sendEmailOtp(email, REDIRECT_PAGE, false);
-      if (error) return setMsg(error.message, true);
-      document.getElementById('login-otp-verify-row').classList.remove('hidden');
-      setMsg('Login code sent. Check your inbox or spam folder.');
-    };
-
-    document.getElementById('login-verify-otp-btn').onclick = async () => {
-      const email = document.getElementById('login-email').value.trim();
-      const token = document.getElementById('login-otp-code').value.trim();
-      const { data, error } = await verifyEmailOtp(email, token);
-      if (error) return setMsg(error.message, true);
-      revealForm(data.user);
-    };
-
-    form.onsubmit = async (e) => {
-      e.preventDefault();
-      formMsg.textContent = 'Saving...';
-      const { error } = await registerCreator({
-        name: document.getElementById('creator_name').value.trim(),
-        niche: document.getElementById('niche').value.trim()
-      });
-      if (error) return (formMsg.textContent = error.message);
-      window.location.href = 'dashboard.html';
-    };
-
-    revealForm(await getCurrentUser());
-    supabase.auth.onAuthStateChange((_event, session) => revealForm(session?.user));
-  </script>
-</body>
-</html>
+  <p id="auth-msg" class="text-sm text-center text-neutral-400"></p>
+</div>
